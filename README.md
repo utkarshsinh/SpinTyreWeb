@@ -20,6 +20,19 @@ npm ci
 npm run dev
 ```
 
+## Test page titles
+
+After `npm ci`, install Playwright's Chromium headless shell once and run the tests.
+
+```bash
+npx playwright install --only-shell chromium
+npm test
+```
+
+Playwright starts a temporary Vite server on `127.0.0.1:4173`. The tests check
+that support links such as `/privacy-policy/` keep the correct browser title,
+including after navigating back. Unknown paths should still show the missing-page title.
+
 ## Build
 
 ```bash

@@ -187,20 +187,29 @@ function NotFound() {
   return <main className="not-found section-shell"><p className="eyebrow">404 / Off track</p><h1>LET&apos;S GET YOU<br />BACK HOME.</h1><p>This page doesn&apos;t exist. Head back to SpinTyre, or contact us if you need help.</p><Link to="/" className="button button--primary">Back to SpinTyre<Icon name="arrow" /></Link><a className="text-link" href={`mailto:${CONTACT_EMAIL}`}>Contact support<Icon name="arrow" /></a></main>;
 }
 
-function RouteExperience() {
+function Page({ title, children }) {
   const { pathname } = useLocation();
   useEffect(() => {
-    const titles = { '/': 'SpinTyre — Car culture in motion', '/privacy-policy': 'Privacy Policy — SpinTyre', '/data-safety': 'Your Data — SpinTyre', '/delete-account': 'Delete Your Account — SpinTyre' };
-    document.title = titles[pathname] || 'Page Not Found — SpinTyre';
+    document.title = title;
     const target = window.location.hash.slice(1);
     if (target) document.getElementById(target)?.scrollIntoView({ behavior: 'instant' });
     else window.scrollTo({ top: 0, behavior: 'instant' });
-  }, [pathname]);
-  return null;
+  }, [pathname, title]);
+  return children;
 }
 
 function App() {
-  return <Router><RouteExperience /><Routes><Route path="/" element={<HomePage />} /><Route path="/privacy-policy" element={<PrivacyPolicy />} /><Route path="/delete-account" element={<DeleteAccount />} /><Route path="/data-safety" element={<DataSafety />} /><Route path="*" element={<NotFound />} /></Routes></Router>;
+  return (
+    <Router>
+      <Routes>
+        <Route path="/" element={<Page title="SpinTyre — Car culture in motion"><HomePage /></Page>} />
+        <Route path="/privacy-policy" element={<Page title="Privacy Policy — SpinTyre"><PrivacyPolicy /></Page>} />
+        <Route path="/data-safety" element={<Page title="Your Data — SpinTyre"><DataSafety /></Page>} />
+        <Route path="/delete-account" element={<Page title="Delete Your Account — SpinTyre"><DeleteAccount /></Page>} />
+        <Route path="*" element={<Page title="Page Not Found — SpinTyre"><NotFound /></Page>} />
+      </Routes>
+    </Router>
+  );
 }
 
 export default App;
